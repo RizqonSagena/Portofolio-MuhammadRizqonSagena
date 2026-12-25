@@ -148,8 +148,14 @@ const PROJECTS = [
   },
 ];
 
-// TODO: Add verified client testimonials here once collected (fields: name, role, quote, initials).
-const TESTIMONIALS = [];
+const TESTIMONIALS = [
+  {
+    name: 'Louisa Oktavia',
+    role: 'Full-Stack Web App',
+    quote: 'Proyek yang dibuat ini sangat luar biasa, dirancang dengan strategi yang matang dan bermanfaat bagi UMKM.',
+    initials: 'LO',
+  },
+];
 
 let activeFilter = 'all';
 let testimonialPage = 0;
