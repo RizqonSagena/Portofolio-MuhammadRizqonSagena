@@ -646,6 +646,48 @@ function initStatsCounter() {
   els.forEach((el) => observer.observe(el));
 }
 
+function initInteractivePortrait() {
+  const stage = document.querySelector('.portrait-stage');
+  if (!stage) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const maxTilt = 9;
+
+  const updateTilt = (clientX, clientY) => {
+    const rect = stage.getBoundingClientRect();
+    const normX = Math.max(-1, Math.min(1, ((clientX - rect.left) / rect.width) * 2 - 1));
+    const normY = Math.max(-1, Math.min(1, ((clientY - rect.top) / rect.height) * 2 - 1));
+
+    const tiltX = (-normY * maxTilt).toFixed(2);
+    const tiltY = (normX * maxTilt).toFixed(2);
+    const glareX = (((normX + 1) / 2) * 100).toFixed(1);
+    const glareY = (((normY + 1) / 2) * 100).toFixed(1);
+
+    stage.classList.add('is-tilting');
+    stage.style.setProperty('--tilt-x', `${tiltX}deg`);
+    stage.style.setProperty('--tilt-y', `${tiltY}deg`);
+    stage.style.setProperty('--px', normX.toFixed(3));
+    stage.style.setProperty('--py', normY.toFixed(3));
+    stage.style.setProperty('--glare-x', `${glareX}%`);
+    stage.style.setProperty('--glare-y', `${glareY}%`);
+  };
+
+  const resetTilt = () => {
+    stage.classList.remove('is-tilting');
+    stage.style.setProperty('--tilt-x', '0deg');
+    stage.style.setProperty('--tilt-y', '0deg');
+    stage.style.setProperty('--px', '0');
+    stage.style.setProperty('--py', '0');
+  };
+
+  stage.addEventListener('pointermove', (event) => {
+    updateTilt(event.clientX, event.clientY);
+  });
+
+  stage.addEventListener('pointerleave', resetTilt);
+  stage.addEventListener('pointercancel', resetTilt);
+}
+
 function initScrollReveal() {
   const revealEls = document.querySelectorAll('[data-reveal]');
   if (!revealEls.length) return;
@@ -714,6 +756,7 @@ document.addEventListener('DOMContentLoaded', () => {
   wireProjectTopicLinks();
   initContactForm();
   initStatsCounter();
+  initInteractivePortrait();
   initScrollReveal();
   initBackToTop();
 
