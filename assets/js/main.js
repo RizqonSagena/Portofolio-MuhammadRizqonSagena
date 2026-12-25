@@ -649,7 +649,21 @@ function initStatsCounter() {
 function initInteractivePortrait() {
   const stage = document.querySelector('.portrait-stage');
   if (!stage) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    stage.classList.add('is-entered', 'is-ready');
+    return;
+  }
+
+  // Trigger one-time entrance choreography on page open, then enable snappy 3D tilt.
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      stage.classList.add('is-entered');
+    });
+  });
+  setTimeout(() => {
+    stage.classList.add('is-ready');
+  }, 950);
 
   const maxTilt = 9;
 
