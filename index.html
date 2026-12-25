@@ -5,377 +5,589 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description"
-    content="Sagena Dev — Full Stack Developer portfolio showcasing projects, skills, and certifications.">
-  <title>RizqonSagena||Web Porto</title>
+    content="Muhammad Rizqon Sagena (Sagena Web): Full Stack Developer portfolio featuring web applications, technical skills, experience, and certifications.">
+  <title>Muhammad Rizqon Sagena | Full Stack Developer</title>
 
-  <!-- Favicon -->
   <link rel="icon"
-    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%2316181D'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-weight='700' font-size='28'>RS</text></svg>">
 
-  <!-- Preconnect for Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <!-- Google Fonts: Inter -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
     rel="stylesheet">
 
-  <!-- Font Awesome 6 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-  <!-- Devicons -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
-
-  <!-- Site styles -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
   <link rel="stylesheet" href="assets/css/style.css">
 
-  <!-- Main script (deferred — non-blocking) -->
   <script defer src="assets/js/main.js"></script>
 </head>
 
 <body>
-  <!-- Custom Cursor -->
-  <div class="cursor" id="cursor"></div>
-  <div class="cursor-follower" id="cursor-follower"></div>
-
-  <!-- Skip to main content (keyboard accessibility) -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- ================================================================
-         NAVIGATION BAR
-         ================================================================ -->
-  <header id="navbar">
-    <nav class="container">
-      <div class="nav-logo">Sagena Web</div>
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb ambient-orb-top"></div>
+    <div class="ambient-orb ambient-orb-mid"></div>
+    <div class="ambient-orb ambient-orb-bottom"></div>
+  </div>
 
-      <ul class="nav-links">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#portfolio">Portfolio</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+  <!-- 1. Sticky Glass Navbar -->
+  <header id="navbar" class="site-header">
+    <div class="container">
+      <nav class="nav-shell" aria-label="Primary navigation">
+        <a href="#home" class="nav-brand">
+          <span class="brand-mark" aria-hidden="true">RS</span>
+          <span class="brand-text">
+            <span class="brand-name">Muhammad Rizqon Sagena</span>
+            <span class="brand-role">Full Stack Developer</span>
+          </span>
+        </a>
 
-      <a href="#contact" class="btn btn-primary nav-cta">Let's Talk</a>
+        <ul id="primary-nav-links" class="nav-links">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#portfolio">Work</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li class="nav-mobile-cta-item">
+            <a href="#contact" class="btn btn-primary btn-full">Let's Talk</a>
+          </li>
+        </ul>
 
-      <button class="hamburger" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-    </nav>
+        <div class="nav-actions">
+          <a href="#contact" class="btn btn-secondary nav-cta">
+            Let's Talk
+            <i class="fas fa-arrow-up-right-from-square btn-icon-sm" aria-hidden="true"></i>
+          </a>
+
+          <button type="button" class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false"
+            aria-controls="primary-nav-links">
+            <span class="menu-toggle-label">Menu</span>
+            <span class="menu-toggle-bars" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+          </button>
+        </div>
+      </nav>
+    </div>
   </header>
 
-  <!-- ================================================================
-         MAIN CONTENT
-         ================================================================ -->
   <main id="main-content">
 
-    <!-- ================================================================
-         HERO SECTION
-         ================================================================ -->
-    <section id="home" class="hero">
-      <div class="container hero-container">
+    <!-- 2. Hero Section -->
+    <section id="home" class="hero section-hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <p class="hero-greeting">Hello, I'm</p>
+            <h1 class="hero-title">Muhammad Rizqon Sagena</h1>
+            <p class="hero-role">Full Stack Developer</p>
+            <p class="hero-bio">
+              I build clean, reliable web applications from responsive user interfaces to structured
+              back-end APIs, turning practical requirements into working software.
+            </p>
 
-        <!-- Left: text content -->
-        <div class="hero-content">
-          <span class="hero-subtitle">Hello, I'm</span>
-          <h1 class="hero-title">Muhammad Rizqon Sagena</h1>
-          <p class="hero-tagline" id="typing-text">Full Stack Developer | Problem Solver | Tech Enthusiast</p>
-          <p class="hero-bio">
-            I'm a passionate full stack developer who loves building clean, performant web
-            applications. From pixel-perfect UIs to robust back-end APIs, I enjoy turning
-            ideas into real products that make a difference.
-          </p>
+            <div class="hero-ctas">
+              <a href="#portfolio" class="btn btn-primary">
+                View My Work
+                <i class="fas fa-arrow-right btn-icon-sm" aria-hidden="true"></i>
+              </a>
+              <!-- TODO: Place your real CV PDF at assets/cv.pdf to enable direct file download. -->
+              <a href="assets/cv.pdf" download id="download-cv-btn" class="btn btn-secondary">
+                Download CV
+                <i class="fas fa-download btn-icon-sm" aria-hidden="true"></i>
+              </a>
+            </div>
+            <p id="cv-status" class="inline-status" role="status" aria-live="polite" hidden></p>
 
-          <div class="hero-ctas">
-            <a href="#portfolio" class="btn btn-primary">
-              <i class="fas fa-briefcase" aria-hidden="true"></i>
-              View My Work
-            </a>
-            <a href="assets/cv.pdf" download class="btn btn-outline">
-              <i class="fas fa-download" aria-hidden="true"></i>
-              Download CV
-            </a>
+            <div class="hero-socials" aria-label="Social links">
+              <a href="https://github.com/RizqonSagena" target="_blank" rel="noopener noreferrer"
+                aria-label="GitHub profile" class="social-link">
+                <i class="fab fa-github" aria-hidden="true"></i>
+              </a>
+              <a href="https://linkedin.com/in/muhammadrizqonsagena" target="_blank" rel="noopener noreferrer"
+                aria-label="LinkedIn profile" class="social-link">
+                <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+              </a>
+              <a href="https://instagram.com/sagena.rz" target="_blank" rel="noopener noreferrer"
+                aria-label="Instagram profile" class="social-link">
+                <i class="fab fa-instagram" aria-hidden="true"></i>
+              </a>
+              <a href="mailto:msagena262@gmail.com" aria-label="Send email to Muhammad Rizqon Sagena"
+                class="social-link">
+                <i class="fas fa-envelope" aria-hidden="true"></i>
+              </a>
+            </div>
+
+            <div class="trust-strip" aria-label="Experience and verified credentials">
+              <p class="trust-label">Experience &amp; Credentials</p>
+              <ul class="trust-list">
+                <li>PONPES ONLINE</li>
+                <li>Teh Tarik Joya</li>
+                <li>Dicoding</li>
+                <li>RevoU</li>
+                <li>STT Indonesia</li>
+              </ul>
+            </div>
           </div>
 
-          <div class="hero-socials">
-            <a href="https://github.com/RizqonSagena" target="_blank" rel="noopener" aria-label="GitHub profile"
-              class="social-link">
-              <i class="fab fa-github" aria-hidden="true"></i>
-            </a>
-            <a href="https://linkedin.com/in/muhammadrizqonsagena" target="_blank" rel="noopener"
-              aria-label="LinkedIn profile" class="social-link">
-              <i class="fab fa-linkedin-in" aria-hidden="true"></i>
-            </a>
-            <a href="https://instagram.com/sagena.rz" target="_blank" rel="noopener" aria-label="instagram profile"
-              class="social-link">
-              <i class="fab fa-instagram" aria-hidden="true"></i>
-            </a>
-            <a href="mailto:msagena262@gmail.com" target="_blank" rel="noopener" aria-label="Send email to sagena Dev"
-              class="social-link">
-              <i class="fas fa-envelope" aria-hidden="true"></i>
-            </a>
+          <div class="hero-visual">
+            <div class="portrait-stage">
+              <div class="portrait-backdrop" aria-hidden="true"></div>
+              <div class="portrait-frame">
+                <img src="assets/images/profile.jpg" alt="Portrait of Muhammad Rizqon Sagena" width="420"
+                  height="480" fetchpriority="high" class="portrait-photo">
+              </div>
+
+              <div class="glass-stat glass-stat-top">
+                <span class="glass-stat-value" data-target="3" data-suffix="+">3+</span>
+                <span class="glass-stat-label">Years of Experience</span>
+              </div>
+
+              <div class="glass-stat glass-stat-bottom">
+                <span class="glass-stat-kicker">Portfolio Output</span>
+                <span class="glass-stat-value-sm"><span data-target="5" data-suffix="+">5+</span> Projects</span>
+                <span class="glass-stat-meta">4 verified certifications</span>
+              </div>
+
+              <div class="glass-accent-disc" aria-hidden="true"></div>
+            </div>
           </div>
         </div>
-
-        <!-- Right: profile photo + floating icons -->
-        <div class="hero-visual">
-          <div class="profile-ring">
-            <img src="assets/images/certs/profile.jpg" alt="Sagena Dev profile photo" class="profile-photo">
-          </div>
-
-          <!-- Decorative floating tech icons — hidden from assistive tech -->
-          <div class="floating-icons" aria-hidden="true">
-            <i class="devicon-react-original colored floating-icon" style="--delay: 0s; --x: -80px; --y: -60px"></i>
-            <i class="devicon-nodejs-plain colored floating-icon" style="--delay: 1.5s; --x: 90px; --y: -40px"></i>
-            <i class="fas fa-code floating-icon" style="--delay: 0.8s; --x: -60px; --y: 80px"></i>
-          </div>
-        </div>
-
-      </div><!-- /.hero-container -->
-
-      <!-- Scroll-down indicator -->
-      <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
-        <i class="fas fa-chevron-down" aria-hidden="true"></i>
-      </a>
+      </div>
     </section>
 
+    <!-- 3. About & Metrics + Experience -->
+    <section id="about" class="about section-block" data-reveal>
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-lead">
+            <p class="section-kicker">About Me</p>
+            <h2 class="section-title">Building from Logic to Interface</h2>
 
-    <!-- ================================================================
-         ABOUT SECTION
-         ================================================================ -->
-    <section id="about" class="about section-padding" data-reveal>
-      <div class="container about-container">
-        <!-- Left: Image & Stats -->
-        <div class="about-visual">
-          <div class="about-img-wrapper">
-            <img src="assets/images/certs/about.jpg" alt="Sagena Dev" class="about-photo">
-          </div>
-          <div class="stats-overlay">
-            <div class="stat-card">
-              <span class="stat-number" data-target="2">0</span>
-              <span class="stat-label">Years Exp</span>
-            </div>
-            <div class="stat-card">
-              <span class="stat-number" data-target="5">0</span>
-              <span class="stat-label">Projects</span>
+            <div class="metrics-bar" aria-label="Key portfolio metrics">
+              <div class="metric-item">
+                <span class="metric-icon" aria-hidden="true"><i class="fas fa-briefcase"></i></span>
+                <span class="metric-value" data-target="3" data-suffix="+">3+</span>
+                <span class="metric-label">Years Experience</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></span>
+                <span class="metric-value" data-target="5" data-suffix="+">5+</span>
+                <span class="metric-label">Projects Completed</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-icon" aria-hidden="true"><i class="fas fa-certificate"></i></span>
+                <span class="metric-value" data-target="4" data-suffix="">4</span>
+                <span class="metric-label">Certifications</span>
+              </div>
             </div>
           </div>
-        </div>
 
-        <!-- Right: Bio -->
-        <div class="about-content">
-          <h2 class="section-heading">Get to know me</h2>
-          <p class="about-bio">
-            As a Software Engineer, I believe that great digital solutions
-            are born from a balance between robust back-end systems and intuitive
-            front-end interfaces. With a background in computer engineering,
-            I dedicate myself to building applications that are not only logically stable
-            and efficient but also provide a smooth and engaging user experience.
-            I enjoy bridging technical needs and user experience to create products
-            that have a real impact.
-            Building technology from logic to interface is my core expertise.
-            As a Full-Stack Developer, I am committed to writing clean, efficient,
-            and structured code. My focus is on turning complex ideas into functional,
-            user-friendly applications that provide added value to clients.
-          </p>
-          <div class="about-subsection">
-            <h3 class="about-subsection-heading"><i class="fas fa-bolt"></i> Strengths</h3>
-            <ul class="about-list">
-              <li><i class="fas fa-circle-dot"></i> Problem-solving & algorithmic thinking</li>
-              <li><i class="fas fa-circle-dot"></i> Clean, maintainable code</li>
+          <div class="about-details">
+            <p class="about-bio">
+              As a Software Engineer with a background in computer engineering, I focus on balancing
+              stable back-end systems with clear, responsive front-end interfaces. I write structured,
+              maintainable code to turn complex requirements into dependable web applications.
+            </p>
+
+            <ul class="strengths-list">
+              <li>Problem-solving and algorithmic thinking</li>
+              <li>Clean, maintainable full-stack architecture</li>
+              <li>Bridging technical constraints with clear user flows</li>
             </ul>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- ================================================================
-         EXPERIENCE SECTION
-         ================================================================ -->
-    <section id="experience" class="experience section-padding" data-reveal>
-      <div class="container">
-        <h2 class="section-heading">My Experience</h2>
-        <div class="experience-timeline">
-
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content">
-              <span class="timeline-date">2024 — Present</span>
-              <h3 class="timeline-title">Full Stack Developer</h3>
-              <p class="timeline-org">Freelance</p>
+            <div class="about-actions">
+              <button type="button" id="toggle-experience-btn" class="btn btn-secondary" aria-expanded="false"
+                aria-controls="experience">
+                View Experience Timeline
+                <i class="fas fa-chevron-down btn-icon-sm" aria-hidden="true"></i>
+              </button>
+              <a href="#certifications" class="btn btn-ghost">View Certifications</a>
             </div>
           </div>
+        </div>
 
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content">
-              <span class="timeline-date">2024 — Present</span>
-              <h3 class="timeline-title">Software Engineering</h3>
-              <p class="timeline-org">PONPES ONLINE</p>
+        <!-- Preserved Experience anchor & real timeline content -->
+        <div id="experience" class="experience-panel" hidden>
+          <div class="experience-header">
+            <h3 class="subsection-title">Work &amp; Community Experience</h3>
+          </div>
+          <ol class="experience-grid">
+            <li class="experience-card">
+              <span class="experience-date">2024 - Present</span>
+              <h4 class="experience-role">Full Stack Developer</h4>
+              <p class="experience-org">Freelance</p>
+            </li>
+            <li class="experience-card">
+              <span class="experience-date">2024 - Present</span>
+              <h4 class="experience-role">Software Engineering</h4>
+              <p class="experience-org">PONPES ONLINE</p>
+            </li>
+            <li class="experience-card">
+              <span class="experience-date">2026 - Present</span>
+              <h4 class="experience-role">Full Stack Developer</h4>
+              <p class="experience-org">PT Sashafa Sinergi Interfisi</p>
+            </li>
+            <li class="experience-card">
+              <span class="experience-date">2024 - Present</span>
+              <h4 class="experience-role">Mahasiswa</h4>
+              <p class="experience-org">STT Indonesia Tanjung Pinang</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Services (4 Cards) -->
+    <section id="services" class="services section-block" data-reveal>
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">What I Do</p>
+            <h2 class="section-title">Services I Offer</h2>
+          </div>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card service-card-featured">
+            <div class="service-icon-box" aria-hidden="true">
+              <i class="fas fa-cubes"></i>
             </div>
+            <h3 class="service-title">Full-Stack Web Apps</h3>
+            <p class="service-desc">
+              End-to-end web applications built with React, Node.js, and MongoDB, structured for daily
+              operational use.
+            </p>
+            <a href="#contact" class="service-action" data-project-topic="Full-Stack Web App"
+              aria-label="Inquire about Full-Stack Web Apps">
+              <span>Discuss scope</span>
+              <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon-box" aria-hidden="true">
+              <i class="fas fa-laptop-code"></i>
+            </div>
+            <h3 class="service-title">Front-End Engineering</h3>
+            <p class="service-desc">
+              Responsive, keyboard-accessible interfaces written in semantic HTML5, CSS3, React, and
+              Tailwind CSS.
+            </p>
+            <a href="#contact" class="service-action" data-project-topic="Front-End Engineering"
+              aria-label="Inquire about Front-End Engineering">
+              <span>Discuss scope</span>
+              <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon-box" aria-hidden="true">
+              <i class="fas fa-server"></i>
+            </div>
+            <h3 class="service-title">Back-End &amp; APIs</h3>
+            <p class="service-desc">
+              Predictable REST APIs, database schema design, and third-party payment or data
+              integrations.
+            </p>
+            <a href="#contact" class="service-action" data-project-topic="Back-End & APIs"
+              aria-label="Inquire about Back-End and APIs">
+              <span>Discuss scope</span>
+              <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon-box" aria-hidden="true">
+              <i class="fas fa-wrench"></i>
+            </div>
+            <h3 class="service-title">Maintenance &amp; Tuning</h3>
+            <p class="service-desc">
+              Codebase cleanup, bug resolution, and front-end performance tuning for existing web
+              products.
+            </p>
+            <a href="#contact" class="service-action" data-project-topic="Maintenance & Tuning"
+              aria-label="Inquire about Maintenance and Tuning">
+              <span>Discuss scope</span>
+              <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Tools & Tech Strip -->
+    <section id="skills" class="tools section-block section-compact" data-reveal>
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Tools &amp; Stack</p>
+            <h2 class="section-title">Technologies I Use</h2>
+          </div>
+        </div>
+
+        <div id="skills-grid" class="tools-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 6. Selected Work + Preserved Certifications -->
+    <section id="portfolio" class="work section-block" data-reveal>
+      <div class="container">
+        <div class="section-header section-header-split">
+          <div>
+            <p class="section-kicker">Selected Work</p>
+            <h2 class="section-title">Featured Projects</h2>
           </div>
 
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content">
-              <span class="timeline-date">Current</span>
-              <h3 class="timeline-title">Open Source Contributor</h3>
-              <p class="timeline-org">React & Node.js Ecosystem</p>
+          <div class="filter-group" role="group" aria-label="Filter projects by category">
+            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-btn" data-filter="Full Stack" aria-pressed="false">Full Stack</button>
+            <button type="button" class="filter-btn" data-filter="Front End" aria-pressed="false">Front End</button>
+          </div>
+        </div>
+
+        <div id="projects-grid" class="projects-grid" aria-live="polite"></div>
+
+        <!-- Preserved real certifications from the original portfolio -->
+        <div id="certifications" class="certs-block">
+          <div class="certs-block-header">
+            <div>
+              <p class="section-kicker">Credentials</p>
+              <h3 class="subsection-title">Verified Certifications</h3>
             </div>
           </div>
-
+          <div id="certs-grid" class="certs-grid"></div>
         </div>
       </div>
     </section>
 
-
-    <!-- ================================================================
-         SKILLS SECTION
-         ================================================================ -->
-    <section id="skills" class="skills section-padding" data-reveal>
+    <!-- 7. 5-Step Process -->
+    <section id="process" class="process section-block" data-reveal>
       <div class="container">
-        <h2 class="section-heading">My Technical Skills</h2>
-        <div id="skills-grid" class="skills-grid"></div>
-      </div>
-    </section>
-
-
-    <!-- ================================================================
-         CERTIFICATIONS SECTION
-         ================================================================ -->
-    <section id="certifications" class="certifications section-padding" data-reveal>
-      <div class="container">
-        <h2 class="section-heading">My Certifications</h2>
-        <div id="certs-grid" class="certs-grid"></div>
-        <div class="section-footer">
-          <a href="#certifications" class="btn btn-outline view-all-link" aria-label="View all certifications">
-            View All
-            <i class="fas fa-arrow-right" aria-hidden="true"></i>
-          </a>
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">My Process</p>
+            <h2 class="section-title">Development Process I Follow</h2>
+          </div>
         </div>
+
+        <ol class="process-grid">
+          <li class="process-card">
+            <div class="process-top">
+              <span class="process-icon" aria-hidden="true"><i class="fas fa-magnifying-glass"></i></span>
+              <span class="process-num">01</span>
+            </div>
+            <h3 class="process-title">Discover</h3>
+            <p class="process-desc">Clarify user goals, core workflows, and technical constraints.</p>
+          </li>
+
+          <li class="process-card">
+            <div class="process-top">
+              <span class="process-icon" aria-hidden="true"><i class="fas fa-sitemap"></i></span>
+              <span class="process-num">02</span>
+            </div>
+            <h3 class="process-title">Architect</h3>
+            <p class="process-desc">Define data models, API contracts, and clean folder structure.</p>
+          </li>
+
+          <li class="process-card">
+            <div class="process-top">
+              <span class="process-icon" aria-hidden="true"><i class="fas fa-object-group"></i></span>
+              <span class="process-num">03</span>
+            </div>
+            <h3 class="process-title">Interface</h3>
+            <p class="process-desc">Build responsive layouts with readable contrast and clear states.</p>
+          </li>
+
+          <li class="process-card">
+            <div class="process-top">
+              <span class="process-icon" aria-hidden="true"><i class="fas fa-code"></i></span>
+              <span class="process-num">04</span>
+            </div>
+            <h3 class="process-title">Engineer</h3>
+            <p class="process-desc">Connect UI components to back-end endpoints and persistent storage.</p>
+          </li>
+
+          <li class="process-card">
+            <div class="process-top">
+              <span class="process-icon" aria-hidden="true"><i class="fas fa-check-double"></i></span>
+              <span class="process-num">05</span>
+            </div>
+            <h3 class="process-title">Test &amp; Ship</h3>
+            <p class="process-desc">Check breakpoints, fix edge cases, and deploy reliably.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
-
-    <!-- ================================================================
-         PORTFOLIO SECTION
-         ================================================================ -->
-    <section id="portfolio" class="portfolio section-padding" data-reveal>
+    <!-- 8. Testimonials -->
+    <section id="testimonials" class="testimonials section-block" data-reveal>
       <div class="container">
-        <h2 class="section-heading">My Recent Work</h2>
-        <div id="projects-grid" class="projects-grid"></div>
-        <div class="section-footer">
-          <a href="#" class="btn btn-outline">View All Projects</a>
+        <div class="section-header section-header-split">
+          <div>
+            <p class="section-kicker">Testimonials</p>
+            <h2 class="section-title">What Clients Say</h2>
+          </div>
+
+          <div id="testimonial-controls" class="carousel-controls" hidden>
+            <button type="button" id="testimonial-prev" class="icon-btn" aria-label="Previous testimonials">
+              <i class="fas fa-chevron-left" aria-hidden="true"></i>
+            </button>
+            <button type="button" id="testimonial-next" class="icon-btn" aria-label="Next testimonials">
+              <i class="fas fa-chevron-right" aria-hidden="true"></i>
+            </button>
+          </div>
         </div>
+
+        <div id="testimonials-container" class="testimonials-container" aria-live="polite"></div>
       </div>
     </section>
 
+  </main>
 
-  </main><!-- /#main-content -->
-
-  <!-- ================================================================
-         FOOTER / CONTACT SECTION
-         ================================================================ -->
-  <footer id="contact">
+  <!-- 9. Contact & Footer -->
+  <footer id="contact" class="site-footer">
     <div class="container">
-      <div class="footer-grid">
-
-        <!-- Column 1: Brand -->
-        <div class="footer-brand">
-          <div class="nav-logo">Sagena Dev</div>
-          <p class="footer-tagline">
-            Full Stack Developer crafting clean, performant web experiences
-            from idea to deployment.
+      <div class="contact-card">
+        <div class="contact-info">
+          <p class="section-kicker">Let's Connect</p>
+          <h2 class="section-title contact-title">Have a project in mind? Let's build it together.</h2>
+          <p class="contact-intro">
+            Available for freelance web development, full-stack product builds, and technical
+            collaboration.
           </p>
-          <div class="footer-socials">
-            <a href="https://github.com/RizqonSagena" target="_blank" rel="noopener" aria-label="GitHub profile"
-              class="social-link">
+
+          <ul class="contact-list">
+            <li>
+              <a href="mailto:msagena262@gmail.com" class="contact-link">
+                <span class="contact-icon" aria-hidden="true"><i class="fas fa-envelope"></i></span>
+                <span>msagena262@gmail.com</span>
+              </a>
+            </li>
+            <li>
+              <a href="tel:+6289601437260" class="contact-link">
+                <span class="contact-icon" aria-hidden="true"><i class="fas fa-phone"></i></span>
+                <span>+62 (896) 0143-7260</span>
+              </a>
+            </li>
+            <li>
+              <div class="contact-link contact-static">
+                <span class="contact-icon" aria-hidden="true"><i class="fas fa-location-dot"></i></span>
+                <span>Tanjung Pinang, Indonesia</span>
+              </div>
+            </li>
+          </ul>
+
+          <div class="footer-socials" aria-label="Social links">
+            <a href="https://github.com/RizqonSagena" target="_blank" rel="noopener noreferrer"
+              aria-label="GitHub profile" class="social-link">
               <i class="fab fa-github" aria-hidden="true"></i>
             </a>
-            <a href="https://linkedin.com/in/muhammadrizqonsagena" target="_blank" rel="noopener"
+            <a href="https://linkedin.com/in/muhammadrizqonsagena" target="_blank" rel="noopener noreferrer"
               aria-label="LinkedIn profile" class="social-link">
               <i class="fab fa-linkedin-in" aria-hidden="true"></i>
             </a>
-            <a href="https://instagram.com/sagena.rz" target="_blank" rel="noopener" aria-label="instagram profile"
-              class="social-link">
+            <a href="https://instagram.com/sagena.rz" target="_blank" rel="noopener noreferrer"
+              aria-label="Instagram profile" class="social-link">
               <i class="fab fa-instagram" aria-hidden="true"></i>
             </a>
-            <a href="mailto:msagena262@gmail.com" target="_blank" rel="noopener" aria-label="Send email to sagena Dev"
-              class="social-link">
-              <i class="fas fa-envelope" aria-hidden="true"></i>
-            </a>
           </div>
         </div>
 
-        <!-- Column 2: Quick Links -->
-        <div class="footer-links">
-          <h4>Quick Links</h4>
-          <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#certifications">Certifications</a></li>
-            <li><a href="#portfolio">Portfolio</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </div>
-
-        <!-- Column 3: Contact Info -->
-        <div class="footer-contact">
-          <h4>Contact Info</h4>
-          <div class="contact-item">
-            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-            <span>Indonesia, Tanjung Pinang</span>
-          </div>
-          <div class="contact-item">
-            <i class="fas fa-envelope" aria-hidden="true"></i>
-            <span>msagena262@gamil.com</span>
-          </div>
-          <div class="contact-item">
-            <i class="fas fa-phone" aria-hidden="true"></i>
-            <span>+62 (896) 0143-7260 </span>
-          </div>
-          <div class="contact-item">
-            <i class="fas fa-globe" aria-hidden="true"></i>
-            <span>SagenaWeb.com</span>
-          </div>
-        </div>
-
-        <!-- Column 4: Let's Connect -->
-        <div class="footer-newsletter">
-          <h4>Let's Connect</h4>
-          <p>Drop your email and I'll get back to you as soon as possible.</p>
-          <form id="contact-form" novalidate>
-            <div class="email-form">
-              <input type="email" id="contact-email" class="contact-email" placeholder="Your email address"
-                aria-label="Your email address" autocomplete="email">
-              <button type="submit" aria-label="Send email">
-                <i class="fas fa-paper-plane" aria-hidden="true"></i>
-              </button>
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="contact-name">Your Name</label>
+              <input type="text" id="contact-name" name="name" placeholder="Your name" autocomplete="name" required>
             </div>
-            <p id="form-error" role="alert" aria-live="polite"></p>
-            <p id="form-success"></p>
-          </form>
-        </div>
+            <div class="form-field">
+              <label for="contact-email">Your Email</label>
+              <input type="email" id="contact-email" name="email" placeholder="email@example.com" autocomplete="email"
+                required>
+            </div>
+          </div>
 
-      </div><!-- /.footer-grid -->
-    </div><!-- /.container -->
+          <div class="form-field">
+            <label for="contact-project">Project Type</label>
+            <select id="contact-project" name="project">
+              <option value="Full-Stack Web App">Full-Stack Web App</option>
+              <option value="Front-End Engineering">Front-End Engineering</option>
+              <option value="Back-End & APIs">Back-End &amp; APIs</option>
+              <option value="Maintenance & Tuning">Maintenance &amp; Tuning</option>
+              <option value="Client Testimonial">Client Testimonial</option>
+              <option value="General Inquiry">General Inquiry</option>
+            </select>
+          </div>
 
-    <!-- Copyright bar -->
-    <div class="footer-bottom">
-      <div class="container">
-        <p>&copy; <span id="footer-year"></span> Sagena Web. All rights reserved.</p>
+          <div class="form-field">
+            <label for="contact-message">Your Message</label>
+            <textarea id="contact-message" name="message" rows="4"
+              placeholder="Share your goals, timeline, or project details..." required></textarea>
+          </div>
+
+          <div id="form-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+
+          <button type="submit" id="contact-submit" class="btn btn-primary btn-full">
+            <span>Send Message</span>
+            <i class="fas fa-paper-plane btn-icon-sm" aria-hidden="true"></i>
+          </button>
+        </form>
+
+        <div class="footer-glass-sculpture" aria-hidden="true"></div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; <span id="footer-year"></span> Muhammad Rizqon Sagena (Sagena Web). All rights
+          reserved.</p>
+        <ul class="footer-nav">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#portfolio">Work</a></li>
+          <li><a href="#certifications">Certifications</a></li>
+        </ul>
       </div>
     </div>
   </footer>
 
-  <!-- Back to Top Button -->
-  <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+  <!-- Project Case-Study Detail Modal -->
+  <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <p id="modal-category" class="section-kicker"></p>
+          <h3 id="modal-title" class="modal-title"></h3>
+        </div>
+        <button type="button" id="modal-close" class="icon-btn" aria-label="Close project details">
+          <i class="fas fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-media">
+          <img id="modal-image" src="" alt="" width="800" height="450">
+        </div>
+        <p id="modal-description" class="modal-description"></p>
+        <div id="modal-tags" class="project-tags"></div>
+        <div class="modal-actions">
+          <a id="modal-live-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Visit Site
+            <i class="fas fa-arrow-up-right-from-square btn-icon-sm" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top">
     <i class="fas fa-arrow-up" aria-hidden="true"></i>
   </button>
-
 </body>
 
 </html>

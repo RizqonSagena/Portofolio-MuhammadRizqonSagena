@@ -1,22 +1,6 @@
-/* ==========================================================================
-   main.js — Portfolio Website
-   All interactivity for Sagena Dev's portfolio.
-   Organized into clearly named function groups, all called from DOMContentLoaded.
-   ========================================================================== */
-
-/* ==========================================================================
-   UTILITIES — PURE FUNCTIONS
-   ========================================================================== */
-
-/**
- * Validates an email address.
- * Pure function: no side effects, returns a result object.
- * @param {string} email - The email address to validate
- * @returns {{ valid: boolean, error: string | null }} Validation result
- */
 function validateEmail(email) {
   const trimmed = email.trim();
-  if (trimmed.length === 0) {
+  if (!trimmed) {
     return { valid: false, error: 'Email address is required.' };
   }
   const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -26,264 +10,158 @@ function validateEmail(email) {
   return { valid: true, error: null };
 }
 
-/* ==========================================================================
-   DATA — CERTIFICATIONS
-   ===== YOUR CERTIFICATIONS — EDIT HERE =====
-   Add, remove, or update entries below to display your own certificates.
-   Each entry appears as one card in the "My Certifications" section.
-   ========================================================================== */
+function escapeSvgText(text) {
+  return String(text)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
 
-// LOGO OPTIONS (pick one per entry):
-//   logoImg  — path to a local image file, e.g. 'assets/images/certs/aws.png'
-//   logoIcon — a Font Awesome class,  e.g. 'fab fa-aws'
-//              or a Devicons class,   e.g. 'devicon-google-plain colored'
-//
-// URL: paste the full verification link from your certificate provider.
+function createProjectPreview(title, subtitle) {
+  const safeTitle = escapeSvgText(title);
+  const safeSubtitle = escapeSvgText(subtitle);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#F4F5FB"/>
+        <stop offset="100%" stop-color="#E7E6FB"/>
+      </linearGradient>
+    </defs>
+    <rect width="800" height="450" fill="url(#bg)"/>
+    <rect x="48" y="42" width="704" height="366" rx="22" fill="#FFFFFF" stroke="#DCE0F2" stroke-width="2"/>
+    <circle cx="82" cy="76" r="6" fill="#CBD0E3"/>
+    <circle cx="102" cy="76" r="6" fill="#CBD0E3"/>
+    <circle cx="122" cy="76" r="6" fill="#CBD0E3"/>
+    <rect x="82" y="114" width="210" height="14" rx="7" fill="#7C6CF0" opacity="0.25"/>
+    <text x="82" y="196" fill="#16181D" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="38" font-weight="800">${safeTitle}</text>
+    <text x="82" y="236" fill="#525866" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="500">${safeSubtitle}</text>
+    <rect x="82" y="278" width="160" height="44" rx="12" fill="#16181D"/>
+    <rect x="258" y="278" width="140" height="44" rx="12" fill="#F4F5FB" stroke="#CBD0E3" stroke-width="2"/>
+    <rect x="82" y="344" width="636" height="32" rx="10" fill="#F9FAFE"/>
+  </svg>`;
+  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+}
+
+const SKILLS = [
+  { name: 'HTML', icon: 'devicon-html5-plain colored', label: 'HTML5' },
+  { name: 'CSS', icon: 'devicon-css3-plain colored', label: 'CSS3' },
+  { name: 'JavaScript', icon: 'devicon-javascript-plain colored', label: 'JavaScript' },
+  { name: 'TypeScript', icon: 'devicon-typescript-plain colored', label: 'TypeScript' },
+  { name: 'React', icon: 'devicon-react-original colored', label: 'React.js' },
+  { name: 'Vite', icon: 'devicon-vitejs-plain colored', label: 'Vite' },
+  { name: 'Tailwind', icon: 'devicon-tailwindcss-plain colored', label: 'Tailwind CSS' },
+  { name: 'Flutter', icon: 'devicon-flutter-plain colored', label: 'Flutter' },
+  { name: 'Dart', icon: 'devicon-dart-plain colored', label: 'Dart' },
+  { name: 'Node.js', icon: 'devicon-nodejs-plain colored', label: 'Node.js' },
+  { name: 'Express.js', icon: 'devicon-express-original', label: 'Express.js' },
+  { name: 'Supabase', icon: 'devicon-supabase-plain colored', label: 'Supabase' },
+  { name: 'PostgreSQL', icon: 'devicon-postgresql-plain colored', label: 'PostgreSQL' },
+  { name: 'MySQL', icon: 'devicon-mysql-plain colored', label: 'MySQL' },
+  { name: 'MongoDB', icon: 'devicon-mongodb-plain colored', label: 'MongoDB' },
+  { name: 'Cloud', icon: 'fas fa-cloud', label: 'Cloud' },
+  { name: 'Git', icon: 'devicon-git-plain colored', label: 'Git & GitHub' },
+];
 
 const CERTIFICATIONS = [
   {
-    issuer:   'Dicoding',
-    name:     'AI Praktis untuk Produktivitas',
+    issuer: 'Dicoding',
+    name: 'AI Praktis untuk Produktivitas',
     platform: 'Dicoding',
-    year:     2026,
-    logoImg:  'assets/images/certs/dicoding.png',
-    logoAlt:  'Dicoding logo',
-    url:      'https://www.dicoding.com/certificates/2VX30K723XYQ',
+    year: 2026,
+    logoImg: 'assets/images/certs/dicoding.png',
+    logoAlt: 'Dicoding logo',
+    url: 'https://www.dicoding.com/certificates/2VX30K723XYQ',
   },
   {
-    issuer:   'RevoU',
-    name:     'Intro to Software Engineering',
+    issuer: 'RevoU',
+    name: 'Intro to Software Engineering',
     platform: 'RevoU',
-    year:     2026,
-    logoImg:  'assets/images/certs/revou.png',
-    logoAlt:  'RevoU logo',
-    certImg:  'assets/images/certs/sertirevou.jpg',
-    url:      '#',
+    year: 2026,
+    logoImg: 'assets/images/certs/revou.png',
+    logoAlt: 'RevoU logo',
+    certImg: 'assets/images/certs/sertirevou.jpg',
+    url: 'assets/images/certs/sertirevou.jpg',
   },
   {
-    issuer:   'Google',
-    name:     'Google Data Analytics Certificate',
-    platform: 'Coursera',
-    year:     2022,
-    // logoImg: 'assets/images/certs/google.png',
-    // logoAlt: 'Google logo',
-    logoIcon: 'devicon-google-plain colored',
-    url:      'https://coursera.org/verify/your-google-cert-id',
+    issuer: 'STT Indonesia',
+    name: 'Webinar Entrepreneur Class Batch II',
+    platform: 'STT Indonesia Tanjung Pinang',
+    year: 2026,
+    logoIcon: 'fas fa-graduation-cap',
+    certImg: 'assets/images/certs/stti-entrepreneur-class-2026.pdf',
+    url: 'assets/images/certs/stti-entrepreneur-class-2026.pdf',
   },
   {
-    issuer:   'freeCodeCamp',
-    name:     'JavaScript Algorithms and Data Structures',
-    platform: 'freeCodeCamp',
-    year:     2022,
-    logoIcon: 'fab fa-free-code-camp',
-    url:      'https://freecodecamp.org/certification/sagenadev/javascript-algorithms-and-data-structures',
+    issuer: 'Darut Tafsir Al-Husaini',
+    name: "Syahadah Tahfidzul Qur'an 17 Juz",
+    platform: 'Pondok Pesantren Darut Tafsir Al-Husaini Depok',
+    year: 2023,
+    logoIcon: 'fas fa-book-quran',
+    certImg: 'assets/images/certs/syahadah-tahfidz-17-juz-2023.jpg',
+    url: 'assets/images/certs/syahadah-tahfidz-17-juz-2023.jpg',
   },
 ];
 
-/* ===== END CERTIFICATIONS ===== */
-
-/* ===== PROJECTS DATA ===== */
+// TODO: Replace generated preview SVGs with real full-resolution project screenshots in assets/images/projects/.
 const PROJECTS = [
   {
-    name:        'PONPES ONLINE',
-    description: 'Application for pesantren activities.',
-    image:       'https://ponpesonline.web.id/_next/image?url=%2Flogo.png&w=64&q=75',
-    imageAlt:    'PONPES ONLINE project management tool screenshot',
-    tags:        ['React', 'MongoDB'],
-    liveUrl:     'https://ponpesonline.web.id/',
-    repoUrl:     'https://github.com/sagenadev/taskflow',
+    id: 'ponpes-online',
+    name: 'PONPES ONLINE',
+    category: 'Full Stack',
+    description: 'Web application supporting daily pesantren administration and student activities.',
+    image: createProjectPreview('PONPES ONLINE', 'React and MongoDB web application'),
+    imageAlt: 'PONPES ONLINE web application preview',
+    tags: ['React', 'MongoDB'],
+    liveUrl: 'https://ponpesonline.web.id/',
   },
   {
-    name:        'E-Commerce Website',
-    description: 'Full-featured online store with cart, checkout, and Stripe payments.',
-    image:       'https://placehold.co/800x450/1a1a2e/7C3AED?text=E-Commerce',
-    imageAlt:    'E-Commerce website screenshot',
-    tags:        ['React.js', 'Tailwind', 'Stripe'],
-    liveUrl:     'https://shop.example.com',
-    repoUrl:     'https://github.com/sagenadev/ecommerce',
+    id: 'ecommerce-website',
+    name: 'Teh Tarik Joya (E-Commerce)',
+    category: 'Full Stack',
+    description: 'Online storefront and ordering app for Teh Tarik Joya built with React, TypeScript, Vite, Tailwind CSS, Supabase, and PostgreSQL.',
+    image: createProjectPreview('Teh Tarik Joya', 'React, TypeScript, Vite, Supabase & PostgreSQL'),
+    imageAlt: 'Teh Tarik Joya e-commerce website preview',
+    tags: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Supabase', 'PostgreSQL'],
+    liveUrl: 'https://app.tehtarikjoya.my.id/',
   },
   {
-    name:        'DevConnect',
-    description: 'Developer Social Platform — real-time chat and code sharing.',
-    image:       'https://placehold.co/800x450/1a1a2e/7C3AED?text=DevConnect',
-    imageAlt:    'DevConnect developer social platform screenshot',
-    tags:        ['MERN Stack', 'Socket.io'],
-    liveUrl:     'https://devconnect.example.com',
-    repoUrl:     'https://github.com/sagenadev/devconnect',
+    id: 'tongkrongan-customer',
+    name: 'Tongkrongan Customer',
+    category: 'Full Stack',
+    description: 'Aplikasi yang dibuat untuk memudahkan booking antara customer dan tenant.',
+    image: createProjectPreview('Tongkrongan Customer', 'Flutter, Dart & Supabase'),
+    imageAlt: 'Tongkrongan Customer booking app preview',
+    tags: ['Flutter', 'Dart', 'Supabase'],
+    liveUrl: 'https://tongkrongancustomer.vercel.app/',
   },
   {
-    name:        'Weather App',
-    description: 'Real-time weather dashboard with 5-day forecast and location search.',
-    image:       'https://placehold.co/800x450/1a1a2e/7C3AED?text=Weather+App',
-    imageAlt:    'Weather App dashboard screenshot',
-    tags:        ['React.js', 'OpenWeather API'],
-    liveUrl:     'https://weather.example.com',
-    repoUrl:     'https://github.com/sagenadev/weather-app',
+    id: 'pencatatan-kegiatan',
+    name: 'Pencatatan Kegiatan',
+    category: 'Front End',
+    description: 'Aplikasi web untuk pencatatan kegiatan sehari-hari.',
+    image: createProjectPreview('Pencatatan Kegiatan', 'HTML & CSS web application'),
+    imageAlt: 'Pencatatan Kegiatan web application preview',
+    tags: ['HTML', 'CSS'],
+    liveUrl: 'https://rizqonsagena.github.io/Pencatatankegiatan/',
   },
 ];
-/* ===== END PROJECTS DATA ===== */
 
-/* ==========================================================================
-   DATA — SKILLS
-   ========================================================================== */
+// TODO: Add verified client testimonials here once collected (fields: name, role, quote, initials).
+const TESTIMONIALS = [];
 
-const SKILLS = [
-  { name: 'HTML',       icon: 'devicon-html5-plain colored',       label: 'HTML5' },
-  { name: 'CSS',        icon: 'devicon-css3-plain colored',        label: 'CSS3' },
-  { name: 'JavaScript', icon: 'devicon-javascript-plain colored',  label: 'JavaScript' },
-  { name: 'React',      icon: 'devicon-react-original colored',    label: 'React.js' },
-  { name: 'Node.js',    icon: 'devicon-nodejs-plain colored',      label: 'Node.js' },
-  { name: 'MongoDB',    icon: 'devicon-mongodb-plain colored',     label: 'MongoDB' },
-  { name: 'Tailwind',   icon: 'devicon-tailwindcss-plain colored', label: 'Tailwind CSS' },
-  { name: 'Git',        icon: 'devicon-git-plain colored',         label: 'Git & GitHub' },
-];
+let activeFilter = 'all';
+let testimonialPage = 0;
+let lastModalTrigger = null;
 
-/* ==========================================================================
-   NAVIGATION — initNavbar()
-   ========================================================================== */
-
-/**
- * Scrolls smoothly to the element matching targetId (e.g. "#about").
- * Returns early without throwing if the target doesn't exist.
- * @param {string} targetId - A CSS selector string like "#section-id"
- */
-function smoothScrollTo(targetId) {
-  const target = document.querySelector(targetId);
-  if (!target) return;
-  target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
-/**
- * Initialises all navigation bar behaviour:
- *  - Adds/removes .scrolled on <header> based on scroll position
- *  - Toggles mobile menu (.nav-open) via the hamburger button
- *  - Closes mobile menu when a nav link is clicked
- *  - Wires smooth-scroll to every [href^="#"] anchor
- */
-function initNavbar() {
-  const header    = document.getElementById('navbar');
-  const hamburger = header?.querySelector('.hamburger');
-  const navLinks  = header?.querySelectorAll('.nav-links a');
-
-  if (!header) return;
-
-  // ── Scroll listener: toggle .scrolled ──────────────────────────────────
-  const onScroll = () => {
-    header.classList.toggle('scrolled', window.scrollY > 50);
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  // Run once on init in case the page is already scrolled
-  onScroll();
-
-  // ── Hamburger: toggle mobile menu ──────────────────────────────────────
-  if (hamburger) {
-    hamburger.addEventListener('click', () => {
-      const isOpen = header.classList.toggle('nav-open');
-      hamburger.setAttribute('aria-expanded', String(isOpen));
-    });
-  }
-
-  // ── Nav links: close mobile menu on click ──────────────────────────────
-  navLinks?.forEach((link) => {
-    link.addEventListener('click', () => {
-      header.classList.remove('nav-open');
-      hamburger?.setAttribute('aria-expanded', 'false');
-    });
-  });
-
-  // ── Smooth scroll: wire all [href^="#"] anchors ─────────────────────────
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener('click', (e) => {
-      const href = anchor.getAttribute('href');
-      // Only intercept non-empty hash links
-      if (!href || href === '#') return;
-      e.preventDefault();
-      smoothScrollTo(href);
-    });
-  });
-}
-
-/* ==========================================================================
-   STATS COUNTER — initStatsCounter()
-   ========================================================================== */
-
-/**
- * Animates a numeric counter from `start` to `end` over `duration` ms.
- * Uses requestAnimationFrame for smooth 60fps counting.
- * Appends a "+" suffix (read from data-suffix attribute, defaulting to "+")
- * once the animation completes.
- *
- * @param {HTMLElement} element  - The element whose textContent is updated
- * @param {number}      start    - Starting value (typically 0)
- * @param {number}      end      - Target value (from data-target attribute)
- * @param {number}      duration - Animation duration in milliseconds
- */
-function animateCounter(element, start, end, duration) {
-  const suffix = element.dataset.suffix ?? '+';
-  let startTime = null;
-
-  function step(timestamp) {
-    if (!startTime) startTime = timestamp;
-    const elapsed  = timestamp - startTime;
-    const progress = Math.min(elapsed / duration, 1);
-
-    // Ease-out cubic for a natural deceleration
-    const eased = 1 - Math.pow(1 - progress, 3);
-    const current = Math.round(start + (end - start) * eased);
-
-    element.textContent = progress < 1 ? String(current) : `${end}${suffix}`;
-
-    if (progress < 1) {
-      requestAnimationFrame(step);
-    }
-  }
-
-  requestAnimationFrame(step);
-}
-
-/**
- * Observes all [data-target] elements with an IntersectionObserver.
- * When each element enters the viewport (threshold 0.5), triggers
- * animateCounter() once and then unobserves the element.
- */
-function initStatsCounter() {
-  const counterEls = document.querySelectorAll('[data-target]');
-  if (!counterEls.length) return;
-
-  const observer = new IntersectionObserver(
-    (entries, obs) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const el     = entry.target;
-        const target = parseInt(el.dataset.target, 10);
-        if (!isNaN(target)) {
-          animateCounter(el, 0, target, 1500);
-        }
-        obs.unobserve(el);   // fire once only
-      });
-    },
-    { threshold: 0.5 }
-  );
-
-  counterEls.forEach((el) => observer.observe(el));
-}
-
-/* ==========================================================================
-   DYNAMIC CONTENT RENDERING
-   ========================================================================== */
-
-/**
- * Renders skill cards into #skills-grid.
- * Pure function: accepts an array of skill objects and sets innerHTML.
- * @param {Array<{ name: string, icon: string, label: string }>} skills
- */
 function renderSkills(skills) {
   const grid = document.getElementById('skills-grid');
   if (!grid) return;
+
   grid.innerHTML = skills
     .map(
       (skill) =>
-        `<div class="card skill-card">` +
+        `<div class="tool-tile">` +
         `<i class="${skill.icon}" aria-hidden="true"></i>` +
         `<span>${skill.label}</span>` +
         `</div>`
@@ -291,350 +169,553 @@ function renderSkills(skills) {
     .join('');
 }
 
-/**
- * Resolves the logo markup for a certification card.
- * Priority: logoImg > logoIcon > fallback first letter.
- *
- * @param {{ issuer: string, logoImg?: string, logoAlt?: string, logoIcon?: string }} cert
- * @returns {string} HTML string for the logo element
- */
 function getCertLogo(cert) {
   if (cert.logoImg) {
     const alt = cert.logoAlt || `${cert.issuer} logo`;
-    return `<img src="${cert.logoImg}" alt="${alt}" class="cert-logo-img">`;
+    return `<img src="${cert.logoImg}" alt="${alt}" width="36" height="36" loading="lazy">`;
   }
   if (cert.logoIcon) {
-    return `<i class="${cert.logoIcon} cert-logo-icon" aria-hidden="true"></i>`;
+    return `<i class="${cert.logoIcon}" aria-hidden="true"></i>`;
   }
-  return `<span class="cert-logo-fallback" aria-hidden="true">${cert.issuer.charAt(0)}</span>`;
+  return `<span aria-hidden="true">${cert.issuer.charAt(0)}</span>`;
 }
 
-/**
- * Renders certification cards into #certs-grid.
- * Pure function: accepts an array of certification objects and sets innerHTML.
- *
- * @param {Array<{
- *   issuer: string,
- *   name: string,
- *   platform: string,
- *   year: number,
- *   url: string,
- *   logoImg?: string,
- *   logoAlt?: string,
- *   logoIcon?: string
- * }>} certs
- */
 function renderCertifications(certs) {
   const grid = document.getElementById('certs-grid');
   if (!grid) return;
+
   grid.innerHTML = certs
     .map(
       (cert) =>
-        `<div class="cert-card">` +
-          `<div class="cert-card-header">` +
-            `<div class="cert-logo">${getCertLogo(cert)}</div>` +
-            `<a class="cert-link"` +
-              ` href="${cert.certImg || cert.url}"` +  // Prioritas: certImg dulu, kalau tidak ada baru url
-              ` target="_blank"` +
-              ` rel="noopener noreferrer"` +
-              ` aria-label="View ${cert.name} certificate (opens in new tab)"` +
-            `>` +
-              `<i class="fas fa-external-link-alt" aria-hidden="true"></i>` +
-            `</a>` +
-          `</div>` +
-          `<h3 class="cert-name">${cert.name}</h3>` +
-          `<p class="cert-platform">${cert.platform}</p>` +
-          `<p class="cert-year">${cert.year}</p>` +
-        `</div>`
+        `<article class="cert-card">` +
+        `<div class="cert-top">` +
+        `<div class="cert-logo">${getCertLogo(cert)}</div>` +
+        `<a class="cert-link" href="${cert.certImg || cert.url}" target="_blank" rel="noopener noreferrer" aria-label="View ${cert.name} certificate">` +
+        `<i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>` +
+        `</a>` +
+        `</div>` +
+        `<h4 class="cert-name">${cert.name}</h4>` +
+        `<p class="cert-meta">${cert.platform} (${cert.year})</p>` +
+        `</article>`
     )
     .join('');
 }
 
-/**
- * Renders project cards into #projects-grid.
- * Pure function: accepts an array of project objects and sets innerHTML.
- *
- * @param {Array<{
- *   name: string,
- *   description: string,
- *   image: string,
- *   imageAlt: string,
- *   tags: string[],
- *   liveUrl: string,
- *   repoUrl: string
- * }>} projects
- */
-function renderProjects(projects) {
+function renderProjects(filter = 'all') {
   const grid = document.getElementById('projects-grid');
   if (!grid) return;
-  grid.innerHTML = projects.map(p => `
-    <article class="card project-card">
-      <div class="project-image-container">
-        <img src="${p.image}" alt="${p.imageAlt}" loading="lazy">
-        <div class="project-overlay">
-          <div class="overlay-content">
-             <a href="${p.liveUrl}" target="_blank" class="btn btn-primary btn-sm">View Demo</a>
+
+  const filtered =
+    filter === 'all' ? PROJECTS : PROJECTS.filter((project) => project.category === filter);
+
+  if (!filtered.length) {
+    grid.innerHTML = `
+      <div class="empty-state-card">
+        <p>No projects match the "${filter}" category yet.</p>
+        <button type="button" class="btn btn-secondary" id="reset-project-filter">Show all projects</button>
+      </div>
+    `;
+    const resetBtn = document.getElementById('reset-project-filter');
+    resetBtn?.addEventListener('click', () => setProjectFilter('all'));
+    return;
+  }
+
+  grid.innerHTML = filtered
+    .map(
+      (project) => `
+      <article class="project-card">
+        <div class="project-media">
+          <img src="${project.image}" alt="${project.imageAlt}" width="800" height="450" loading="lazy">
+        </div>
+        <div class="project-body">
+          <div class="project-head">
+            <div>
+              <p class="project-category">${project.category}</p>
+              <h3 class="project-title">${project.name}</h3>
+            </div>
+          </div>
+          <p class="project-desc">${project.description}</p>
+          <div class="project-tags">
+            ${project.tags.map((tag) => `<span class="tag-chip">${tag}</span>`).join('')}
+          </div>
+          <div class="project-footer">
+            <button type="button" class="project-detail-btn" data-project-id="${project.id}">
+              <span>Project Details</span>
+              <i class="fas fa-arrow-up-right-from-square btn-icon-sm" aria-hidden="true"></i>
+            </button>
+            <div class="project-ext-links">
+              <a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="text-link">
+                Visit Site
+                <i class="fas fa-arrow-up-right-from-square btn-icon-sm" aria-hidden="true"></i>
+              </a>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="project-card-body">
-        <h3>${p.name}</h3>
-        <p>${p.description}</p>
-        <div class="project-tags">
-          ${p.tags.map(t => `<span class="badge">${t}</span>`).join('')}
-        </div>
-        <div class="project-links">
-          <a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="repo-link">
-            <i class="fab fa-github" aria-hidden="true"></i> GitHub
-          </a>
-        </div>
-      </div>
-    </article>
-  `).join('');
+      </article>
+    `
+    )
+    .join('');
+
+  grid.querySelectorAll('.project-detail-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const project = PROJECTS.find((item) => item.id === btn.dataset.projectId);
+      if (project) openProjectModal(project, btn);
+    });
+  });
 }
 
-/**
- * Renders all dynamic content sections.
- * Called first in DOMContentLoaded so cards are in the DOM
- * before any IntersectionObservers are set up.
- */
-function renderContent() {
-  renderSkills(SKILLS);
-  renderCertifications(CERTIFICATIONS);
-  renderProjects(PROJECTS);
+function setProjectFilter(filter) {
+  activeFilter = filter;
+  document.querySelectorAll('.filter-btn').forEach((btn) => {
+    const isSelected = btn.dataset.filter === filter;
+    btn.classList.toggle('is-active', isSelected);
+    btn.setAttribute('aria-pressed', String(isSelected));
+  });
+  renderProjects(filter);
 }
 
-/* ==========================================================================
-   SCROLL REVEAL — initScrollReveal()
-   ========================================================================== */
+function renderTestimonials() {
+  const container = document.getElementById('testimonials-container');
+  const controls = document.getElementById('testimonial-controls');
+  if (!container) return;
 
-/**
- * Observes all [data-reveal] elements with an IntersectionObserver.
- * When each element enters the viewport, adds the `.visible` class once
- * and then unobserves it (fires once per element).
- *
- * The CSS guard `.js-loaded [data-reveal]` ensures elements start hidden
- * only when JS is available, so content is always visible without JS.
- */
-function initScrollReveal() {
-  const revealEls = document.querySelectorAll('[data-reveal]');
-  if (!revealEls.length) return;
+  if (!TESTIMONIALS.length) {
+    if (controls) controls.hidden = true;
+    container.innerHTML = `
+      <div class="testimonials-empty">
+        <div class="testimonials-empty-copy">
+          <h3 class="testimonials-empty-title">Verified client feedback will be published here</h3>
+          <p class="testimonials-empty-desc">
+            No fabricated quotes are shown on this portfolio. If we have collaborated on a web project
+            and you would like to share a brief review, you can send it through the contact form below.
+          </p>
+        </div>
+        <a href="#contact" class="btn btn-secondary" data-project-topic="Client Testimonial">
+          Share a Testimonial
+          <i class="fas fa-arrow-right btn-icon-sm" aria-hidden="true"></i>
+        </a>
+      </div>
+    `;
+    wireProjectTopicLinks(container);
+    return;
+  }
 
-  const observer = new IntersectionObserver(
-    (entries, obs) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('visible');
-        obs.unobserve(entry.target);   // fire once only
-      });
-    },
-    {
-      threshold: 0.15,
-      rootMargin: '0px 0px -50px 0px',
+  const pageSize = 3;
+  const totalPages = Math.ceil(TESTIMONIALS.length / pageSize);
+  testimonialPage = ((testimonialPage % totalPages) + totalPages) % totalPages;
+
+  if (controls) controls.hidden = totalPages <= 1;
+
+  const start = testimonialPage * pageSize;
+  const visible = TESTIMONIALS.slice(start, start + pageSize);
+
+  container.innerHTML = `
+    <div class="testimonials-grid">
+      ${visible
+      .map(
+        (item) => `
+          <article class="testimonial-card">
+            <p class="testimonial-quote">"${item.quote}"</p>
+            <div class="testimonial-author">
+              <span class="testimonial-avatar" aria-hidden="true">${item.initials}</span>
+              <div>
+                <p class="testimonial-name">${item.name}</p>
+                <p class="testimonial-role">${item.role}</p>
+              </div>
+            </div>
+          </article>
+        `
+      )
+      .join('')}
+    </div>
+  `;
+}
+
+function openProjectModal(project, triggerEl) {
+  const modal = document.getElementById('project-modal');
+  if (!modal) return;
+
+  lastModalTrigger = triggerEl || document.activeElement;
+  document.getElementById('modal-category').textContent = project.category;
+  document.getElementById('modal-title').textContent = project.name;
+  document.getElementById('modal-description').textContent = project.description;
+
+  const img = document.getElementById('modal-image');
+  img.src = project.image;
+  img.alt = project.imageAlt;
+
+  document.getElementById('modal-tags').innerHTML = project.tags
+    .map((tag) => `<span class="tag-chip">${tag}</span>`)
+    .join('');
+
+  document.getElementById('modal-live-link').href = project.liveUrl;
+
+  modal.hidden = false;
+  document.body.style.overflow = 'hidden';
+  document.getElementById('modal-close')?.focus();
+}
+
+function closeProjectModal() {
+  const modal = document.getElementById('project-modal');
+  if (!modal || modal.hidden) return;
+
+  modal.hidden = true;
+  document.body.style.overflow = '';
+  if (lastModalTrigger instanceof HTMLElement) {
+    lastModalTrigger.focus();
+  }
+}
+
+function initModal() {
+  const modal = document.getElementById('project-modal');
+  const closeBtn = document.getElementById('modal-close');
+  if (!modal) return;
+
+  closeBtn?.addEventListener('click', closeProjectModal);
+  modal.addEventListener('click', (event) => {
+    if (event.target === modal) closeProjectModal();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !modal.hidden) {
+      closeProjectModal();
     }
-  );
-
-  revealEls.forEach((el) => observer.observe(el));
+  });
 }
 
-/* ==========================================================================
-   ACTIVE NAV — initActiveNav()
-   ========================================================================== */
+function initNavbar() {
+  const header = document.getElementById('navbar');
+  const toggleBtn = header?.querySelector('.menu-toggle');
+  const navLinks = header?.querySelectorAll('.nav-links a');
+  if (!header) return;
 
-/**
- * Tracks which section is currently in view using IntersectionObserver
- * and applies the `.active` class to the matching nav link.
- *
- * Uses threshold: 0.5 so a section must be at least half-visible before
- * its nav link is highlighted.
- */
+  const closeMenu = () => {
+    header.classList.remove('nav-open');
+    toggleBtn?.setAttribute('aria-expanded', 'false');
+    toggleBtn?.setAttribute('aria-label', 'Open navigation menu');
+  };
+
+  const onScroll = () => {
+    header.classList.toggle('scrolled', window.scrollY > 24);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  toggleBtn?.addEventListener('click', () => {
+    const isOpen = header.classList.toggle('nav-open');
+    toggleBtn.setAttribute('aria-expanded', String(isOpen));
+    toggleBtn.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+  });
+
+  navLinks?.forEach((link) => {
+    link.addEventListener('click', closeMenu);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && header.classList.contains('nav-open')) {
+      closeMenu();
+      toggleBtn?.focus();
+    }
+  });
+
+  document.addEventListener('click', (event) => {
+    if (header.classList.contains('nav-open') && !header.contains(event.target)) {
+      closeMenu();
+    }
+  });
+}
+
 function initActiveNav() {
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.nav-links a');
-  if (!sections.length || !navLinks.length) return;
+  const sections = document.querySelectorAll('main section[id], footer[id]');
+  const links = document.querySelectorAll('.nav-links a[href^="#"]');
+  if (!sections.length || !links.length) return;
 
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         const id = entry.target.id;
-        // Remove .active from all nav links
-        navLinks.forEach((link) => link.classList.remove('active'));
-        // Add .active to the matching link
-        const activeLink = document.querySelector(`.nav-links a[href="#${id}"]`);
-        if (activeLink) activeLink.classList.add('active');
+        links.forEach((link) => {
+          link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+        });
       });
     },
-    { threshold: 0.5 }
+    { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
   );
 
   sections.forEach((section) => observer.observe(section));
 }
 
-/* ==========================================================================
-   CONTACT FORM — initContactForm()
-   ========================================================================== */
+function initExperienceToggle() {
+  const btn = document.getElementById('toggle-experience-btn');
+  const panel = document.getElementById('experience');
+  if (!btn || !panel) return;
 
-/**
- * Initialises the contact form in the footer.
- * Validates the email input on submit using validateEmail().
- * Shows #form-error on invalid input and #form-success on valid submission.
- */
+  btn.addEventListener('click', () => {
+    const willOpen = panel.hidden;
+    panel.hidden = !willOpen;
+    btn.setAttribute('aria-expanded', String(willOpen));
+    btn.innerHTML = willOpen
+      ? 'Hide Experience Timeline <i class="fas fa-chevron-up btn-icon-sm" aria-hidden="true"></i>'
+      : 'View Experience Timeline <i class="fas fa-chevron-down btn-icon-sm" aria-hidden="true"></i>';
+  });
+
+  // Open automatically if someone navigates directly to #experience.
+  if (window.location.hash === '#experience') {
+    panel.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+  }
+}
+
+function initCvButton() {
+  const cvBtn = document.getElementById('download-cv-btn');
+  const statusEl = document.getElementById('cv-status');
+  if (!cvBtn || !statusEl) return;
+
+  cvBtn.addEventListener('click', async (event) => {
+    if (window.location.protocol === 'file:') return;
+
+    event.preventDefault();
+    try {
+      const response = await fetch(cvBtn.getAttribute('href'), { method: 'HEAD' });
+      if (response.ok) {
+        const tempLink = document.createElement('a');
+        tempLink.href = cvBtn.getAttribute('href');
+        tempLink.download = 'Muhammad-Rizqon-Sagena-CV.pdf';
+        document.body.appendChild(tempLink);
+        tempLink.click();
+        tempLink.remove();
+        statusEl.hidden = true;
+      } else {
+        statusEl.textContent =
+          'CV PDF is not uploaded yet. Email msagena262@gmail.com to request the latest copy.';
+        statusEl.hidden = false;
+      }
+    } catch {
+      statusEl.textContent =
+        'CV PDF could not be fetched. Email msagena262@gmail.com to request the latest copy.';
+      statusEl.hidden = false;
+    }
+  });
+}
+
+function wireProjectTopicLinks(root = document) {
+  const select = document.getElementById('contact-project');
+  const nameInput = document.getElementById('contact-name');
+  if (!select) return;
+
+  root.querySelectorAll('[data-project-topic]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const topic = link.dataset.projectTopic;
+      const hasOption = Array.from(select.options).some((opt) => opt.value === topic);
+      if (hasOption) select.value = topic;
+      setTimeout(() => nameInput?.focus({ preventScroll: true }), 450);
+    });
+  });
+}
+
 function initContactForm() {
   const form = document.getElementById('contact-form');
-  if (!form) return;
+  const nameInput = document.getElementById('contact-name');
   const emailInput = document.getElementById('contact-email');
-  const errorEl    = document.getElementById('form-error');
-  const successEl  = document.getElementById('form-success');
+  const projectInput = document.getElementById('contact-project');
+  const messageInput = document.getElementById('contact-message');
+  const feedbackEl = document.getElementById('form-feedback');
+  const submitBtn = document.getElementById('contact-submit');
+  if (!form || !nameInput || !emailInput || !messageInput || !feedbackEl || !submitBtn) return;
 
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const result = validateEmail(emailInput.value);
-    if (!result.valid) {
-      errorEl.textContent = result.error;
-      errorEl.style.display = 'block';
-      successEl.style.display = 'none';
-      emailInput.classList.add('error');
-    } else {
-      errorEl.style.display = 'none';
-      successEl.textContent = "Thanks! We'll be in touch soon.";
-      successEl.style.display = 'block';
-      emailInput.classList.remove('error');
-      emailInput.value = '';
+  const defaultBtnHtml =
+    '<span>Send Message</span><i class="fas fa-paper-plane btn-icon-sm" aria-hidden="true"></i>';
+
+  const setFeedback = (type, htmlMessage) => {
+    const icon = type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check';
+    feedbackEl.className = `form-feedback ${type === 'error' ? 'is-error' : 'is-success'}`;
+    feedbackEl.innerHTML = `<i class="fas ${icon}" aria-hidden="true"></i><span>${htmlMessage}</span>`;
+    feedbackEl.hidden = false;
+  };
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    [nameInput, emailInput, messageInput].forEach((field) => field.classList.remove('is-invalid'));
+
+    const name = nameInput.value.trim();
+    const email = emailInput.value.trim();
+    const project = projectInput ? projectInput.value : 'General Inquiry';
+    const message = messageInput.value.trim();
+
+    if (!name) {
+      nameInput.classList.add('is-invalid');
+      setFeedback('error', 'Please enter your name before sending.');
+      nameInput.focus();
+      return;
     }
-  });
-}
 
-/* ==========================================================================
-   PREMIUM EFFECTS — initPremiumEffects()
-   ========================================================================== */
-
-function initPremiumEffects() {
-  const cursor = document.getElementById('cursor');
-  const follower = document.getElementById('cursor-follower');
-  const cards = document.querySelectorAll('.card');
-  const typingEl = document.getElementById('typing-text');
-  const heroIcons = document.querySelectorAll('.floating-icon');
-
-  // ── Custom Cursor ──────────────────────────────────────────────────────
-  document.addEventListener('mousemove', (e) => {
-    const { clientX: x, clientY: y } = e;
-    if (cursor) cursor.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-    if (follower) {
-      setTimeout(() => {
-        follower.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-      }, 50);
+    const emailCheck = validateEmail(email);
+    if (!emailCheck.valid) {
+      emailInput.classList.add('is-invalid');
+      setFeedback('error', emailCheck.error);
+      emailInput.focus();
+      return;
     }
-  });
 
-  // ── Card Spotlight Effect ──────────────────────────────────────────────
-  document.addEventListener('mousemove', (e) => {
-    // Only update cards currently in viewport for performance
-    const visibleCards = Array.from(cards).filter(card => {
-      const rect = card.getBoundingClientRect();
-      return rect.top < window.innerHeight && rect.bottom > 0;
-    });
+    if (message.length < 10) {
+      messageInput.classList.add('is-invalid');
+      setFeedback('error', 'Please share a brief message (at least 10 characters).');
+      messageInput.focus();
+      return;
+    }
 
-    visibleCards.forEach(card => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      card.style.setProperty('--mouse-x', `${x}px`);
-      card.style.setProperty('--mouse-y', `${y}px`);
-    });
-  });
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<span>Sending message...</span>';
 
-  // ── Hero Parallax ──────────────────────────────────────────────────────
-  document.addEventListener('mousemove', (e) => {
-    const { clientX: x, clientY: y } = e;
-    const centerX = window.innerWidth / 2;
-    const centerY = window.innerHeight / 2;
-    const deltaX = (x - centerX) / centerX;
-    const deltaY = (y - centerY) / centerY;
+    const subject = `Portfolio Inquiry: ${project} (${name})`;
+    const mailtoFallback = `mailto:msagena262@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+      `Name: ${name}\nEmail: ${email}\nProject: ${project}\n\n${message}`
+    )}`;
 
-    heroIcons.forEach(icon => {
-      const speed = 20;
-      icon.style.transform = `translate(calc(-50% + var(--x) + ${deltaX * speed}px), calc(-50% + var(--y) + ${deltaY * speed}px))`;
-    });
-  });
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/msagena262@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          project,
+          message,
+          _subject: subject,
+          _template: 'table',
+          _honey: '',
+        }),
+      });
 
-  // ── Magnetic Buttons ──────────────────────────────────────────────────
-  const magneticBtns = document.querySelectorAll('.btn');
-  magneticBtns.forEach(btn => {
-    btn.addEventListener('mousemove', (e) => {
-      const rect = btn.getBoundingClientRect();
-      const x = e.clientX - rect.left - rect.width / 2;
-      const y = e.clientY - rect.top - rect.height / 2;
-      btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
-    });
-
-    btn.addEventListener('mouseleave', () => {
-      btn.style.transform = `translate(0px, 0px)`;
-    });
-  });
-
-  // ── Typing Effect ──────────────────────────────────────────────────────
-  if (typingEl) {
-    const text = typingEl.textContent;
-    typingEl.textContent = '';
-    let i = 0;
-    const type = () => {
-      if (i < text.length) {
-        typingEl.textContent += text.charAt(i);
-        i++;
-        setTimeout(type, 50);
+      if (!response.ok) {
+        throw new Error(`Request failed (${response.status})`);
       }
-    };
-    setTimeout(type, 1000);
-  }
+
+      setFeedback('success', 'Message sent to Muhammad Rizqon Sagena. Thank you for reaching out.');
+      form.reset();
+    } catch {
+      setFeedback(
+        'error',
+        `Could not send automatically right now. You can <a href="${mailtoFallback}" style="text-decoration:underline;font-weight:700;">open your email app</a> or write directly to msagena262@gmail.com.`
+      );
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = defaultBtnHtml;
+    }
+  });
 }
 
-/* ==========================================================================
-   ENTRY POINT
-   ========================================================================== */
+function initStatsCounter() {
+  const els = document.querySelectorAll('[data-target]');
+  if (!els.length) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const animate = (el, end, suffix) => {
+    const duration = 900;
+    let startTime = null;
+    const step = (ts) => {
+      if (!startTime) startTime = ts;
+      const progress = Math.min((ts - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const val = Math.round(end * eased);
+      el.textContent = progress < 1 ? String(val) : `${end}${suffix}`;
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  const observer = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const end = parseInt(el.dataset.target, 10);
+        const suffix = el.dataset.suffix ?? '';
+        if (!Number.isNaN(end)) animate(el, end, suffix);
+        obs.unobserve(el);
+      });
+    },
+    { threshold: 0.4 }
+  );
+
+  els.forEach((el) => observer.observe(el));
+}
+
+function initScrollReveal() {
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  if (!revealEls.length) return;
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    revealEls.forEach((el) => el.classList.add('visible'));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('visible');
+        obs.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+  );
+
+  revealEls.forEach((el) => observer.observe(el));
+}
+
+function initBackToTop() {
+  const btn = document.getElementById('back-to-top');
+  if (!btn) return;
+
+  const onScroll = () => {
+    btn.classList.toggle('show', window.scrollY > 480);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  btn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Mark HTML so CSS reveal-guard activates
   document.documentElement.classList.add('js-loaded');
 
-  // Render dynamic content first so cards are in the DOM before observers
-  renderContent();
+  renderSkills(SKILLS);
+  renderCertifications(CERTIFICATIONS);
+  renderProjects(activeFilter);
+  renderTestimonials();
 
-  // Initialise navigation
+  document.querySelectorAll('.filter-btn').forEach((btn) => {
+    btn.addEventListener('click', () => setProjectFilter(btn.dataset.filter));
+  });
+
+  document.getElementById('testimonial-prev')?.addEventListener('click', () => {
+    testimonialPage -= 1;
+    renderTestimonials();
+  });
+
+  document.getElementById('testimonial-next')?.addEventListener('click', () => {
+    testimonialPage += 1;
+    renderTestimonials();
+  });
+
   initNavbar();
-
-  // Initialise stats counter animation
-  initStatsCounter();
-
-  // Initialise scroll reveal animations (after renderContent so dynamic cards are in DOM)
-  initScrollReveal();
-
-  // Initialise active nav highlighting
   initActiveNav();
-
-  // Initialise contact form validation
+  initExperienceToggle();
+  initCvButton();
+  initModal();
+  wireProjectTopicLinks();
   initContactForm();
+  initStatsCounter();
+  initScrollReveal();
+  initBackToTop();
 
-  // Initialise premium interactivity
-  initPremiumEffects();
-
-  // Set footer copyright year dynamically
   const yearEl = document.getElementById('footer-year');
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-  // ── Back to Top ────────────────────────────────────────────────────────
-  const backToTopBtn = document.getElementById('back-to-top');
-  if (backToTopBtn) {
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 500) {
-        backToTopBtn.classList.add('show');
-      } else {
-        backToTopBtn.classList.remove('show');
-      }
-    });
-
-    backToTopBtn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  }
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 });
