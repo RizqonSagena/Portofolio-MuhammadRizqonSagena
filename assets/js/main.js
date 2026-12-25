@@ -155,6 +155,12 @@ const TESTIMONIALS = [
     quote: 'Proyek yang dibuat ini sangat luar biasa, dirancang dengan strategi yang matang dan bermanfaat bagi UMKM.',
     initials: 'LO',
   },
+  {
+    name: 'Angga Syaputra',
+    role: 'Front-End Engineering',
+    quote: 'Kerjanya rapi, komunikatif, dan hasil aplikasinya berfungsi dengan baik sesuai kebutuhan.',
+    initials: 'AS',
+  },
 ];
 
 let activeFilter = 'all';
