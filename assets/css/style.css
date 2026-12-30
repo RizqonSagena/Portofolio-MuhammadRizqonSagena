@@ -1042,11 +1042,48 @@ h4 {
   color: var(--color-accent-ink);
 }
 
-/* 5. Tools & Tech Strip */
-.tools-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(122px, 1fr));
+/* 5. Tools & Tech Strip (looping marquee with pause control) */
+.marquee-toggle-btn {
+  padding: 0.5rem 1rem;
+  font-size: 0.84375rem;
+}
+
+.tools-marquee {
+  position: relative;
+  overflow: hidden;
+  padding-block: 0.35rem;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+
+.tools-track {
+  display: flex;
+  width: max-content;
+  animation: tools-marquee-scroll 34s linear infinite;
+  will-change: transform;
+}
+
+.tools-marquee:hover .tools-track,
+.tools-marquee:focus-within .tools-track,
+.tools-marquee.is-paused .tools-track {
+  animation-play-state: paused;
+}
+
+.tools-track-group {
+  display: flex;
+  align-items: stretch;
   gap: 1rem;
+  padding-right: 1rem;
+  flex-shrink: 0;
+}
+
+@keyframes tools-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 .tool-tile {
@@ -1055,6 +1092,8 @@ h4 {
   align-items: center;
   justify-content: center;
   gap: 0.65rem;
+  width: 132px;
+  flex-shrink: 0;
   padding: 1.25rem 0.9rem;
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -1958,24 +1997,17 @@ a.contact-link:hover {
   }
 
   /* Contained horizontal swipe tracks on mobile to keep vertical scroll compact */
-  .tools-grid {
-    display: grid;
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-template-rows: repeat(2, auto);
-    grid-auto-columns: 122px;
+  .tools-track {
+    animation-duration: 26s;
+  }
+
+  .tools-track-group {
     gap: 0.75rem;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x proximity;
-    -webkit-overflow-scrolling: touch;
-    padding-bottom: 0.65rem;
-    scrollbar-width: thin;
-    scrollbar-color: var(--color-border-strong) transparent;
+    padding-right: 0.75rem;
   }
 
   .tool-tile {
-    scroll-snap-align: start;
+    width: 112px;
     padding: 1rem 0.7rem;
   }
 
@@ -2052,5 +2084,25 @@ a.contact-link:hover {
   .js-loaded [data-reveal] {
     opacity: 1;
     transform: none;
+  }
+
+  .tools-marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .tools-track {
+    animation: none;
+    width: 100%;
+  }
+
+  .tools-track-group {
+    flex-wrap: wrap;
+    padding-right: 0;
+  }
+
+  .tools-track-group[aria-hidden="true"],
+  .marquee-toggle-btn {
+    display: none;
   }
 }

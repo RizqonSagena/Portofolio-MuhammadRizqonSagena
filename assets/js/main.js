@@ -168,10 +168,10 @@ let testimonialPage = 0;
 let lastModalTrigger = null;
 
 function renderSkills(skills) {
-  const grid = document.getElementById('skills-grid');
-  if (!grid) return;
+  const container = document.getElementById('skills-grid');
+  if (!container) return;
 
-  grid.innerHTML = skills
+  const tilesMarkup = skills
     .map(
       (skill) =>
         `<div class="tool-tile">` +
@@ -180,6 +180,30 @@ function renderSkills(skills) {
         `</div>`
     )
     .join('');
+
+  container.innerHTML =
+    `<div class="tools-track">` +
+    `<div class="tools-track-group">${tilesMarkup}</div>` +
+    `<div class="tools-track-group" aria-hidden="true">${tilesMarkup}</div>` +
+    `</div>`;
+}
+
+function initToolsMarqueeToggle() {
+  const marquee = document.getElementById('skills-grid');
+  const toggleBtn = document.getElementById('tools-marquee-toggle');
+  if (!marquee || !toggleBtn) return;
+
+  toggleBtn.addEventListener('click', () => {
+    const isPaused = marquee.classList.toggle('is-paused');
+    toggleBtn.setAttribute('aria-pressed', String(isPaused));
+    toggleBtn.setAttribute(
+      'aria-label',
+      isPaused ? 'Resume technologies scrolling animation' : 'Pause technologies scrolling animation'
+    );
+    toggleBtn.innerHTML = isPaused
+      ? '<i class="fas fa-play btn-icon-sm" aria-hidden="true"></i><span>Play</span>'
+      : '<i class="fas fa-pause btn-icon-sm" aria-hidden="true"></i><span>Pause</span>';
+  });
 }
 
 function getCertLogo(cert) {
@@ -756,6 +780,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.documentElement.classList.add('js-loaded');
 
   renderSkills(SKILLS);
+  initToolsMarqueeToggle();
   renderCertifications(CERTIFICATIONS);
   renderProjects(activeFilter);
   renderTestimonials();

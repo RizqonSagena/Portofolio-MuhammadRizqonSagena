@@ -323,14 +323,20 @@
     <!-- 5. Tools & Tech Strip -->
     <section id="skills" class="tools section-block section-compact" data-reveal>
       <div class="container">
-        <div class="section-header">
+        <div class="section-header section-header-split">
           <div>
             <p class="section-kicker">Tools &amp; Stack</p>
             <h2 class="section-title">Technologies I Use</h2>
           </div>
+
+          <button type="button" id="tools-marquee-toggle" class="btn btn-secondary marquee-toggle-btn"
+            aria-pressed="false" aria-label="Pause technologies scrolling animation">
+            <i class="fas fa-pause btn-icon-sm" aria-hidden="true"></i>
+            <span>Pause</span>
+          </button>
         </div>
 
-        <div id="skills-grid" class="tools-grid" aria-live="polite"></div>
+        <div id="skills-grid" class="tools-marquee" aria-live="off"></div>
       </div>
     </section>
 
