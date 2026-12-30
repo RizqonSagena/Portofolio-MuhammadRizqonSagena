@@ -120,7 +120,7 @@ const PROJECTS = [
     id: 'ecommerce-website',
     name: 'Teh Tarik Joya (E-Commerce)',
     category: 'Full Stack',
-    description: 'Online storefront and ordering app for Teh Tarik Joya built with React, TypeScript, Vite, Tailwind CSS, Supabase, and PostgreSQL.',
+    description: 'Online storefront and ordering app.',
     image: createProjectPreview('Teh Tarik Joya', 'React, TypeScript, Vite, Supabase & PostgreSQL'),
     imageAlt: 'Teh Tarik Joya e-commerce website preview',
     tags: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Supabase', 'PostgreSQL'],
